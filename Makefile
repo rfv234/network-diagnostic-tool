@@ -5,14 +5,7 @@ LDFLAGS =
 
 TARGET = netdiag
 
-SRC = \
-	src/main.c \
-	src/dns.c \
-	src/tcp.c \
-	src/ping.c \
-	src/interfaces.c \
-	src/traceroute.c \
-	src/report.c
+SRC = $(wildcard src/*.c)
 
 OBJ = $(SRC:.c=.o)
 
