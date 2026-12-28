@@ -1,68 +1,65 @@
 # Network Diagnostic Tool
 
-A lightweight command-line network diagnostic utility written in C for Linux.
-
-Network Diagnostic Tool helps users inspect network connectivity, resolve domain names, test connections, and troubleshoot common network issues.
+A Linux command-line network diagnostic utility written in C.
 
 ## Features
 
-- **DNS Lookup** — resolve domain names into IP addresses.
-- **TCP Connection Test** — check connectivity to remote hosts.
-- **Ping Test** — measure network latency and packet loss.
-- **Traceroute** — inspect the network path to a destination.
-- **Network Interface Information** — display local network configuration.
-- **Network Report** — generate diagnostic reports.
+### DNS Lookup
+- Resolve domain names into IP addresses.
+- IPv4 and IPv6 support.
+- Display all resolved addresses.
+- Count resolved IP addresses.
+- Handle DNS resolution errors.
+- Validate user input.
 
-## Technologies
+## Requirements
 
-- C (C17)
 - Linux
-- POSIX API
-- TCP/IP
-- DNS
+- GCC
 - Make
 
-## Project Structure
-
-```text
-network-diagnostic-tool/
-├── src/
-│   ├── main.c
-│   ├── dns.c
-│   ├── ping.c
-│   ├── network.c
-│   └── report.c
-├── include/
-├── tests/
-├── Makefile
-└── README.md
-```
-
 ## Build
-
-Clone the repository:
 
 ```bash
 git clone git@github.com:rfv234/network-diagnostic-tool.git
 cd network-diagnostic-tool
-```
 
-Compile:
-
-```bash
 make
 ```
 
-Run:
+## Usage
 
 ```bash
 ./netdiag
 ```
 
-## Platform
+Enter a domain name when prompted.
 
-Linux
+## Project Structure
 
-## License
+```text
+network-diagnostic-tool/
+├── include/
+│   └── dns.h
+├── src/
+│   ├── main.c
+│   └── dns.c
+├── Makefile
+└── README.md
+```
 
-MIT License
+## Technologies
+
+- C
+- POSIX networking API
+- getaddrinfo()
+- inet_ntop()
+- GCC
+- Make
+
+## Development Status
+
+DNS lookup module implemented.
+
+Other diagnostic modules are planned.
+
