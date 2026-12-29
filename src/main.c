@@ -1,10 +1,12 @@
 #include "dns.h"
+#include "tcp.h"
 
 #include <stdio.h>
 #include <string.h>
 
 int main() {
   char domain[256];
+  char port[6];
 
   printf("Enter domain: ");
   if (fgets(domain, sizeof(domain), stdin) == NULL)
@@ -21,7 +23,10 @@ int main() {
     return 1;
   }
 
-  printf("Domain: %s\n", domain);
+  printf("Enter port: ");
+  if (fgets(port, sizeof(port), stdin) == NULL)
+    return 1;
+  port[strcspn(port, "\n")] = '\0';
 
-  return dns_lookup(domain);
+  return tcp_test(domain, port);
 }
